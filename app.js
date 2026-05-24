@@ -3,6 +3,16 @@
   const RESUME_PREFIX = "upa-yoga-resume-";
   const SAVE_INTERVAL_MS = 3000;
 
+  /* ---------- Service worker (no caching, just installability) ---------- */
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {
+        /* installability is best-effort; ignore failures */
+      });
+    });
+  }
+
   /* ---------- Theme ---------- */
 
   const root = document.documentElement;

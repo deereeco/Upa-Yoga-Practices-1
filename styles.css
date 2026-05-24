@@ -36,6 +36,7 @@ body {
 
 body {
   min-height: 100vh;
+  min-height: 100svh;
   background: var(--bg);
   color: var(--text);
   font-family:
@@ -45,6 +46,12 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  padding: clamp(1rem, 3vh, 2.5rem) 0;
+  gap: clamp(1.25rem, 3vh, 2.5rem);
   transition: background-color var(--transition), color var(--transition);
 }
 
@@ -53,24 +60,23 @@ body.modal-open {
 }
 
 .site-header {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 2.25rem 1.5rem 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  text-align: center;
+  padding: 0 5rem;
 }
 
 .site-title {
   margin: 0;
-  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.85rem);
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3rem);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   color: var(--text);
 }
 
 .theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 50;
   appearance: none;
   background: var(--surface);
   border: 1px solid transparent;
@@ -117,18 +123,21 @@ body.modal-open {
 }
 
 .cards {
-  max-width: 1040px;
+  width: 100%;
+  max-width: min(1600px, 96vw);
   margin: 0 auto;
-  padding: 1.5rem 1.5rem 4rem;
+  padding: 0 clamp(1rem, 3vw, 3rem);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.75rem;
+  gap: clamp(1rem, 2vw, 2rem);
+  align-items: center;
 }
 
 @media (max-width: 720px) {
   .cards {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 1rem;
+    padding: 0 1rem;
   }
 }
 
@@ -144,13 +153,19 @@ body.modal-open {
   overflow: hidden;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   text-align: left;
   font: inherit;
   transition:
     transform var(--transition),
     box-shadow var(--transition),
     background-color var(--transition);
+}
+
+@media (max-width: 720px) {
+  .card {
+    aspect-ratio: 16 / 10;
+  }
 }
 
 .card:hover {
@@ -210,15 +225,15 @@ body.modal-open {
 }
 
 .card-title {
-  font-size: clamp(1.25rem, 1rem + 1.4vw, 1.75rem);
+  font-size: clamp(1.5rem, 1rem + 1.9vw, 2.4rem);
   font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
 
 .card-sub {
-  font-size: 0.92rem;
+  font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.1rem);
   color: rgba(255, 255, 255, 0.84);
   font-weight: 400;
 }

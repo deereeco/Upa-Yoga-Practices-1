@@ -1,0 +1,25 @@
+{
+  "name": "Upa Yoga Practices 1",
+  "short_name": "Upa Yoga Practices 1",
+  "description": "Two guided yoga practices, side by side. Pick up where you left off.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#f5f1ea",
+  "background_color": "#f5f1ea",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
